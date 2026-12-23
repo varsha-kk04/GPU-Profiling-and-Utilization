@@ -1,406 +1,269 @@
-\# Experiment 7: Profiling and GPU Utilization
+# Experiment 7: Profiling and GPU Utilization
 
+**Course:** Cloud / GPU Computing Laboratory  
+**Experiment Number:** 7  
+**Experiment Title:** Profiling and GPU Utilization
 
+---
 
-\*\*Course:\*\* Cloud / GPU Computing Laboratory  
+## 1. Aim
 
-\*\*Experiment No.:\*\* 7  
+To analyze GPU workload performance and improve execution efficiency using CUDA optimization techniques such as pinned host memory, asynchronous memory transfers, CUDA streams, and double buffering.
 
-\*\*Experiment Title:\*\* Profiling and GPU Utilization
+## 2. Objectives
 
+- Develop a baseline GPU workload for performance measurement.
+- Measure workload execution time and GPU computation time.
+- Monitor GPU utilization and memory consumption.
+- Compare pageable and pinned host memory.
+- Understand CUDA streams and asynchronous memory transfers.
+- Optimize workload execution using double buffering.
+- Compare baseline and optimized performance.
+- Verify computational correctness using checksums.
 
-
-\## 1. Aim
-
-
-
-To analyze GPU performance using profiling techniques and improve GPU workload execution by using pinned host memory, CUDA streams, asynchronous memory transfers and double buffering.
-
-
-
-\## 2. Objectives
-
-
-
-\- Measure GPU computation and execution time.
-
-\- Compare pageable and pinned host memory.
-
-\- Understand CUDA streams and asynchronous memory transfers.
-
-\- Monitor GPU utilization and memory consumption.
-
-\- Compare baseline and optimized implementations.
-
-\- Verify the correctness of both implementations using checksums.
-
-
-
-\## 3. Hardware and Software Requirements
-
-
+## 3. Hardware and Software Requirements
 
 | Component | Configuration |
-
 |---|---|
-
 | Operating System | Windows 11 |
-
 | GPU | NVIDIA GeForce RTX 5060 Ti |
-
 | GPU Memory | 16 GB |
-
 | Python | 3.12.10 |
-
 | PyTorch | 2.12.0 development build |
-
 | CUDA Runtime | 12.8 |
-
 | CUDA Toolkit | 13.4 |
 
+## 4. Experiment Overview
 
+This experiment implements and compares two GPU workload execution approaches:
 
-\## 4. Experiment Description
+1. **Baseline implementation:** Uses pageable host memory and sequential data transfers and computation.
+2. **Optimized implementation:** Uses pinned host memory, asynchronous transfers, two CUDA streams, and double buffering.
 
+Both implementations execute the same workload so that their performance can be compared under identical workload settings.
 
-
-Two implementations were developed to compare GPU workload execution.
-
-
-
-\### 4.1 Baseline Implementation
-
-
+### 4.1 Baseline Implementation
 
 The baseline implementation uses:
 
+- Pageable host memory.
+- Sequential memory transfers.
+- Blocking host-to-device and device-to-host operations.
+- GPU matrix multiplication and additional tensor operations.
 
+**Source file:** `gpu_workload.py`
 
-\- Pageable host memory.
+**Execution command:**
 
-\- Sequential data transfers.
-
-\- Blocking host-to-device and device-to-host operations.
-
-\- GPU computation using matrix multiplication and additional operations.
-
-
-
-\*\*File:\*\* `gpu\_workload.py`
-
-
-
-\*\*Execution command:\*\*
-
-
-
-```cmd
-
-python gpu\_workload.py --mode baseline --batches 20 --rows 4096 --cols 1024 --reps 3
-
+```bash
+python gpu_workload.py --mode baseline --batches 20 --rows 4096 --cols 1024 --reps 3
 ```
 
-
-
-\### 4.2 Optimized Implementation
-
-
+### 4.2 Optimized Implementation
 
 The optimized implementation uses:
 
+- Pinned host memory to support efficient asynchronous transfers.
+- Two CUDA streams to schedule operations.
+- Double buffering to prepare data while other operations are being processed.
+- Asynchronous memory transfers.
+- CUDA events for synchronization and timing.
 
+These techniques help reduce data-transfer and scheduling overhead and allow transfer and computation operations to overlap where possible.
 
-\- Pinned host memory.
+**Source file:** `gpu_workload.py`
 
-\- Two CUDA streams.
+**Execution command:**
 
-\- Double buffering.
-
-\- Asynchronous memory transfers.
-
-\- CUDA events for synchronization.
-
-
-
-These techniques help reduce transfer and execution overhead and allow operations to be scheduled for possible overlap.
-
-
-
-\*\*File:\*\* `gpu\_workload.py`
-
-
-
-\*\*Execution command:\*\*
-
-
-
-```cmd
-
-python gpu\_workload.py --mode optimized --batches 20 --rows 4096 --cols 1024 --reps 3
-
+```bash
+python gpu_workload.py --mode optimized --batches 20 --rows 4096 --cols 1024 --reps 3
 ```
 
+## 5. Workload Configuration
 
-
-\## 5. Performance Measurement
-
-
-
-Both implementations were executed multiple times using the same workload.
-
-
-
-\*\*Workload configuration:\*\*
-
-
+The same workload configuration was used for both implementations.
 
 | Parameter | Value |
-
 |---|---:|
-
 | Number of batches | 20 |
-
 | Matrix rows | 4096 |
-
 | Matrix columns | 1024 |
-
 | Repetitions | 3 |
 
-| Batch size | Approximately 17 MB |
+## 6. Performance Measurement and Results
 
+Both implementations were executed three times. The total execution time was recorded for each run.
 
+### 6.1 Baseline Execution Results
 
-\### 5.1 Baseline Results
-
-
-
-| Run | Total Time |
-
+| Run | Execution Time |
 |---|---:|
+| Run 1 | 0.093 s |
+| Run 2 | 0.092 s |
+| Run 3 | 0.097 s |
+| **Average** | **0.094 s** |
 
-| 1 | 0.093 s |
+### 6.2 Optimized Execution Results
 
-| 2 | 0.092 s |
-
-| 3 | 0.097 s |
-
-| \*\*Average\*\* | \*\*0.094 s\*\* |
-
-
-
-\### 5.2 Optimized Results
-
-
-
-| Run | Total Time |
-
+| Run | Execution Time |
 |---|---:|
+| Run 1 | 0.044 s |
+| Run 2 | 0.045 s |
+| Run 3 | 0.044 s |
+| **Average** | **0.0443 s** |
 
-| 1 | 0.044 s |
+### 6.3 Baseline vs. Optimized Comparison
 
-| 2 | 0.045 s |
-
-| 3 | 0.044 s |
-
-| \*\*Average\*\* | \*\*0.0443 s\*\* |
-
-
-
-\### 5.3 Performance Comparison
-
-
-
-| Metric | Baseline | Optimized |
-
+| Performance Metric | Baseline | Optimized |
 |---|---:|---:|
-
-| Average total time | 0.094 s | 0.0443 s |
-
+| Average execution time | 0.094 s | 0.0443 s |
 | Throughput | 212.9 batches/s | 452.9 batches/s |
-
-| GPU compute-only time/batch | 1.952 ms | 1.954 ms |
-
+| GPU compute-only time per batch | 1.952 ms | 1.954 ms |
 | Checksum | 1.049723e+08 | 1.049723e+08 |
 
+### 6.4 Speedup Calculation
 
+Speedup is calculated using:
 
-\*\*Speedup calculation:\*\*
+\[
+\text{Speedup} =
+\frac{\text{Baseline Execution Time}}
+{\text{Optimized Execution Time}}
+\]
 
+\[
+= \frac{0.094}{0.0443}
+\]
 
+\[
+\boxed{\text{Speedup} \approx 2.12\times}
+\]
 
-Speedup = Baseline execution time / Optimized execution time
+### 6.5 Execution Time Reduction
 
+\[
+\text{Reduction} =
+\frac{0.094-0.0443}{0.094}\times100
+\]
 
+\[
+\boxed{\text{Execution Time Reduction} \approx 52.8\%}
+\]
 
-= 0.094 / 0.0443
+**Observation:** The optimized implementation completed the workload in less time and achieved approximately 2.12 times the baseline throughput. The matching checksums indicate that both implementations produced matching computational results.
 
-
-
-= \*\*Approximately 2.12×\*\*
-
-
-
-\*\*Execution time reduction:\*\*
-
-
-
-= ((0.094 − 0.0443) / 0.094) × 100
-
-
-
-= \*\*Approximately 52.8%\*\*
-
-
-
-\## 6. GPU Utilization Monitoring
-
-
+## 7. GPU Utilization Monitoring
 
 GPU utilization and memory consumption were monitored using NVIDIA System Management Interface (`nvidia-smi`).
 
+**Monitoring command:**
 
-
-\*\*Monitoring command:\*\*
-
-
-
-```cmd
-
+```bash
 nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv -lms 100
-
 ```
 
-
-
-\### 6.1 Baseline Monitoring
-
-
+### 7.1 Baseline GPU Monitoring
 
 | Metric | Result |
-
 |---|---:|
-
+| Number of samples | 1,142 |
 | Average GPU utilization | 1.70% |
-
 | Maximum GPU utilization | 81% |
+| Average GPU memory usage | 1533.8 MiB |
+| Maximum GPU memory usage | 1757 MiB |
 
-| Average GPU memory | 1533.8 MiB |
-
-| Maximum GPU memory | 1757 MiB |
-
-
-
-\### 6.2 Optimized Monitoring
-
-
+### 7.2 Optimized GPU Monitoring
 
 | Metric | Result |
-
 |---|---:|
-
+| Number of samples | 700 |
 | Average GPU utilization | 2.00% |
-
 | Maximum GPU utilization | 72% |
+| Average GPU memory usage | 1558.5 MiB |
+| Maximum GPU memory usage | 1902 MiB |
 
-| Average GPU memory | 1558.5 MiB |
+**Observation:** The optimized run showed a slightly higher average GPU utilization. However, the two monitoring runs had different sample counts and durations. Therefore, the utilization values alone do not establish a significant improvement. The execution-time measurements provide the clearer performance comparison.
 
-| Maximum GPU memory | 1902 MiB |
+## 8. Profiling and Performance Analysis
 
+PyTorch Profiler was initially used in an attempt to capture CPU and GPU activity and generate a profiling trace.
 
+However, CUPTI initialization encountered an invalid-device error. As a result, a reliable GPU kernel timeline could not be captured using this attempt.
 
-\*\*Observation:\*\* The average GPU utilization was slightly higher in the optimized monitoring run. The monitoring sample counts and durations differed, so this does not establish a significant utilization improvement.
+Alternative measurement methods were used:
 
+- CUDA events measured GPU computation time.
+- `nvidia-smi` monitored GPU utilization and memory consumption.
+- Repeated workload executions measured total execution time.
 
+The files `trace_baseline.json` and `profiler_test.json` are retained as profiling-attempt artifacts. They should not be interpreted as complete GPU kernel timelines.
 
-\## 7. Profiling and Analysis
+## 9. Arithmetic Intensity Analysis
 
-
-
-PyTorch profiler was initially attempted to capture GPU activity and export a trace.
-
-
-
-However, CUPTI initialization returned an invalid-device error, preventing reliable GPU kernel timeline capture.
-
-
-
-CUDA events were therefore used to measure GPU computation time, and `nvidia-smi` was used to monitor GPU utilization and memory consumption.
-
-
-
-The trace files generated during the profiling attempt are retained for reference.
-
-
-
-\## 8. Arithmetic Intensity Analysis
-
-
-
-Arithmetic intensity is the ratio of floating-point operations performed to the bytes transferred from memory.
-
-
+Arithmetic intensity represents the ratio of floating-point operations to the amount of data transferred from memory.
 
 | Operation | Approximate Arithmetic Intensity | Classification |
-
 |---|---:|---|
-
 | Matrix multiplication (GEMM) | 227.6 FLOP/byte | Compute-bound |
-
 | ReLU / Multiply / Add | 0.125 FLOP/byte | Memory-bound |
-
 | Sum reduction | 0.25 FLOP/byte | Memory-bound |
 
+These values are analytical estimates based on the workload and memory-traffic model, not measurements obtained from a GPU profiler.
 
+## 10. Bottlenecks and Optimization Techniques
 
-These are analytical estimates based on the workload and the manual's memory-traffic model, not profiler-measured values.
-
-
-
-\## 9. Bottlenecks and Optimizations
-
-
-
-| Bottleneck | Optimization |
-
+| Identified Bottleneck | Optimization Technique |
 |---|---|
-
 | Pageable host memory transfer overhead | Pinned host memory |
+| Sequential transfer and computation scheduling | CUDA streams |
+| Reuse of a single buffer | Double buffering |
+| Synchronous data transfers | Asynchronous memory transfers |
+| Safe ordering of asynchronous operations | CUDA event synchronization |
 
-| Sequential scheduling of transfer and computation | Two CUDA streams |
+### How the Optimizations Help
 
-| Reuse of a single device buffer | Double buffering |
+**Pinned Host Memory:** Allows the host memory to be used for asynchronous transfers and can reduce transfer overhead.
 
-| Need for safe operation ordering | CUDA event synchronization |
+**CUDA Streams:** Allow multiple GPU operations to be scheduled independently.
 
+**Asynchronous Transfers:** Allow the CPU to continue executing while eligible memory transfers are in progress.
 
+**Double Buffering:** Uses two buffers so that data preparation and processing can be scheduled to overlap.
 
-\## 10. Screenshots
+**CUDA Events:** Help synchronize operations and measure GPU execution time.
 
+## 11. Project Files
 
+| File / Folder | Description |
+|---|---|
+| `gpu_workload.py` | Baseline and optimized GPU workload implementations |
+| `analyze_trace.py` | Trace analysis script |
+| `smi_baseline.csv` | Baseline GPU monitoring data |
+| `trace_baseline.json` | Baseline profiling-attempt trace |
+| `profiler_test.json` | Additional profiler test output |
+| `screenshots/` | Captured experiment screenshot |
+| `.gitignore` | Excludes generated Python cache files |
 
-The `screenshots` folder contains the captured experiment screenshot.
+## 12. Experiment Screenshot
 
+The following screenshot shows the captured experiment output.
 
+![Experiment execution screenshot](screenshots/Screenshot%202026-11-28%20100105.png)
 
-!\[Experiment screenshot](screenshots/Screenshot%202026-11-28%20100105.png)
+## 13. Result
 
+The GPU profiling and optimization experiment was implemented successfully.
 
-
-\## 11. Conclusion
-
-
-
-The experiment compared baseline and optimized GPU workload execution on an NVIDIA GeForce RTX 5060 Ti.
-
-
-
-The optimized implementation achieved approximately 2.12× speedup and reduced average total execution time by approximately 52.8%.
-
-
+The optimized implementation achieved approximately **2.12× speedup** compared with the baseline implementation. Average execution time decreased from approximately **0.094 seconds to 0.0443 seconds**, representing an execution-time reduction of approximately **52.8%**.
 
 Both implementations produced the same checksum, confirming matching computational results.
 
+## 14. Conclusion
 
+This experiment demonstrated how GPU workload performance can be analyzed and improved using CUDA optimization techniques.
 
-The experiment demonstrated the usefulness of pinned memory, CUDA streams, asynchronous transfers, double buffering and CUDA events in improving GPU workload execution.
+The comparison showed that pinned host memory, asynchronous memory transfers, CUDA streams, and double buffering can help reduce execution overhead.
 
+The optimized implementation achieved better overall execution time and throughput than the baseline implementation. GPU monitoring and CUDA event measurements also provided useful information about workload performance.
+
+The experiment provided practical experience with GPU profiling, performance measurement, memory optimization, and CUDA execution techniques.
