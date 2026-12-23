@@ -121,36 +121,24 @@ Both implementations were executed three times. The total execution time was rec
 | GPU compute-only time per batch | 1.952 ms | 1.954 ms |
 | Checksum | 1.049723e+08 | 1.049723e+08 |
 
-### 6.4 Speedup Calculation
+6.4 Speedup Calculation
+Speedup is calculated using the following formula:
 
-Speedup is calculated using:
+Speedup = Baseline Execution Time / Optimized Execution Time
 
-\[
-\text{Speedup} =
-\frac{\text{Baseline Execution Time}}
-{\text{Optimized Execution Time}}
-\]
+= 0.094 / 0.0443
 
-\[
-= \frac{0.094}{0.0443}
-\]
+Speedup ≈ 2.12×
+6.5 Execution Time Reduction
+Execution time reduction is calculated using:
 
-\[
-\boxed{\text{Speedup} \approx 2.12\times}
-\]
+Reduction (%) = [(Baseline Time − Optimized Time) / Baseline Time] × 100
 
-### 6.5 Execution Time Reduction
+= [(0.094 − 0.0443) / 0.094] × 100
 
-\[
-\text{Reduction} =
-\frac{0.094-0.0443}{0.094}\times100
-\]
+Execution Time Reduction ≈ 52.8%
 
-\[
-\boxed{\text{Execution Time Reduction} \approx 52.8\%}
-\]
-
-**Observation:** The optimized implementation completed the workload in less time and achieved approximately 2.12 times the baseline throughput. The matching checksums indicate that both implementations produced matching computational results.
+Observation: The optimized implementation completed the workload in less time and achieved approximately 2.12× the baseline throughput. Both implementations produced the same checksum, indicating matching computational results.
 
 ## 7. GPU Utilization Monitoring
 
