@@ -1,0 +1,85 @@
+
+  {
+    "schemaVersion": 1,
+    "deviceProperties": [
+    {
+      "id": 0, "name": "NVIDIA GeForce RTX 5060 Ti", "totalGlobalMem": 17074749440,
+      "computeMajor": 12, "computeMinor": 0,
+      "maxThreadsPerBlock": 1024, "maxThreadsPerMultiprocessor": 1536,
+      "regsPerBlock": 65536, "warpSize": 32,
+      "sharedMemPerBlock": 49152, "numSms": 36
+    , "regsPerMultiprocessor": 65536, "sharedMemPerBlockOptin": 101376, "sharedMemPerMultiprocessor": 102400
+    }
+    ],
+      "host_name": "DESKTOP-RIAR5TT",
+      "cuda_driver_version": 13050,
+      "trace_id": "3E51C9F4D4984E9699088E9AAF223EC0",
+      "cupti_version": 26,
+      "cuda_runtime_version": 12080,
+  "displayTimeUnit": "ms",
+  "baseTimeNanoseconds": 1790857026000000000,
+  "traceEvents": [
+  {
+    "name": "thread_name", "ph": "M", "ts": 4981374139437.000, "pid": 7220, "tid": 23432,
+    "args": {
+      "name": "thread 23432 ()"
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 4981374139437.000, "pid": 7220, "tid": 23432,
+    "args": {
+      "sort_index": 23432
+    }
+  },
+  {
+    "name": "thread_name", "ph": "M", "ts": 4981374139437.000, "pid": 7220, "tid": 23432,
+    "args": {
+      "name": "thread 23432 ()"
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 4981374139437.000, "pid": 7220, "tid": 23432,
+    "args": {
+      "sort_index": 23432
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::matmul", "pid": 7220, "tid": 23432,
+    "ts": 4981374139655.044, "dur": 233865.100,
+    "args": {
+      "External id": 1,"Record function id": 0, "Sequence number": 0, "Ev Idx": 0, "Fwd thread id": 0
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::mm", "pid": 7220, "tid": 23432,
+    "ts": 4981374139676.244, "dur": 233830.100,
+    "args": {
+      "External id": 2,"Record function id": 0, "Sequence number": 0, "Ev Idx": 1, "Fwd thread id": 0
+    }
+  },
+  {
+    "ph": "X", "cat": "Trace", "ts": 4981374139377.700, "dur": 234350.900,
+    "pid": "Spans", "tid": "PyTorch Profiler",
+    "name": "PyTorch Profiler (0)",
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 4981374139377.700,
+    "pid": "Spans", "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "name": "Iteration Start: PyTorch Profiler", "ph": "i", "s": "g",
+    "pid": "Traces", "tid": "Trace PyTorch Profiler", "ts": 4981374139377.700
+  },
+  {
+    "name": "Record Window End", "ph": "i", "s": "g",
+    "pid": "", "tid": "", "ts": 4981374373876.700
+  }
+  ],
+  "traceName": "profiler_test.json"
+}
